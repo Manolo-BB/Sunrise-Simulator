@@ -590,6 +590,8 @@ void alarm_start_alarm_setting()
 {
     Alarm &alarm = alarms[selectedAlarm];
 
+    screen_reset_sound_page();
+
     //Copy current values into temporary settings
     settingHour = alarm.hour;
     settingMinute = alarm.minute;

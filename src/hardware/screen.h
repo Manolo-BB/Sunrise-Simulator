@@ -44,5 +44,6 @@ void screen_show_enabled_setting_page(bool enabled);
 void screen_update_enabled_setting(bool enabled);
 
 void screen_reset_alarm_page();
+void screen_reset_sound_page();
 
 #endif
