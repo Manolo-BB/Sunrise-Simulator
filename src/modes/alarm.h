@@ -22,6 +22,7 @@ enum AlarmSettingStep
     ALARM_SET_MINUTE,
     ALARM_SET_RISING_TIME,
     ALARM_SET_SOUND,
+    ALARM_SET_VOLUME,
     ALARM_SET_DAYS,
     ALARM_SET_ENABLED
 };
@@ -64,5 +65,9 @@ void alarm_sunrise_update();
 bool alarm_sunrise_is_active();
 
 bool alarm_is_ringing();
+
+// Volume management
+void alarm_start_volume_setting();
+void alarm_update_volume_setting();
 
 #endif

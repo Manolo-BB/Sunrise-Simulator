@@ -33,7 +33,7 @@ void audio_init()
     output->SetPinout(BCLK, LRCLK, DIN);
 
     // Set initial audio gain
-    output->SetGain(0.5);
+    audio_set_volume(0.5);
 }
 
 // Start playing a sound
@@ -142,4 +142,18 @@ bool audio_is_playing()
     }
 
     return mp3->isRunning();
+}
+
+void audio_set_volume(float volume)
+{
+    if (output == nullptr)
+        return;
+
+    if (volume < 0.0f)
+        volume = 0.0f;
+
+    if (volume > 1.0f)
+        volume = 1.0f;
+
+    output->SetGain(volume);
 }

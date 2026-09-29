@@ -13,6 +13,7 @@ struct Alarm
     uint8_t minute;
     uint8_t risingTime;
     uint8_t sound;
+    uint8_t volume;
     bool monday;
     bool tuesday;
     bool wednesday;
@@ -27,11 +28,11 @@ struct Alarm
 //First alarm configuration
 static Alarm alarms[NUMBER_OF_ALARMS] =
 {
-    {9,  0, 30, 1, true, true,  true,  true,  true,  false, false, false, false},
-    {10,  0, 30, 2, true, true,  true,  true,  true,  false, false, false, false},
-    {14,  0, 5, 3, true, true,  true,  true,  true,  false, false, false, false},
-    {17, 9, 30, 4, true, true,  true,  true,  true,  false, false, false, false},
-    {18,  55, 30, 5, true, true,  true,  true,  true,  false, false, false, false},
+    {9,  0, 30, 1, 5, true, true,  true,  true,  true,  false, false, false, false},
+    {10,  0, 30, 2, 5, true, true,  true,  true,  true,  false, false, false, false},
+    {14,  0, 5, 3, 5, true, true,  true,  true,  true,  false, false, false, false},
+    {17, 9, 30, 4, 5, true, true,  true,  true,  true,  false, false, false, false},
+    {18,  55, 30, 5, 5, true, true,  true,  true,  true,  false, false, false, false},
 };
 
 // Alarm selection state
@@ -46,6 +47,8 @@ static uint8_t settingHour = 0;
 static uint8_t settingMinute = 0;
 static uint8_t settingRisingTime = 0;
 static uint8_t settingSound = 1;
+static uint8_t settingVolume = 5;
+
 static bool settingMonday = false;
 static bool settingTuesday = false;
 static bool settingWednesday = false;
@@ -330,9 +333,9 @@ static void alarm_update_sound_setting()
         audio_stop();
         button_clear_all();
         
-        settingStep = ALARM_SET_DAYS;
+        settingStep = ALARM_SET_VOLUME;
 
-        alarm_start_days_setting();
+        alarm_start_volume_setting();
     }
 }
 
@@ -505,6 +508,7 @@ static void alarm_save_settings()
     alarm.minute = settingMinute;
     alarm.risingTime = settingRisingTime;
     alarm.sound = settingSound;
+    alarm.volume = settingVolume;
     alarm.monday = settingMonday;
     alarm.tuesday = settingTuesday;
     alarm.wednesday = settingWednesday;
@@ -597,6 +601,8 @@ void alarm_start_alarm_setting()
     settingMinute = alarm.minute;
     settingRisingTime = alarm.risingTime;
     settingSound = alarm.sound;
+    settingVolume = alarm.volume;
+
     settingMonday = alarm.monday;
     settingTuesday = alarm.tuesday;
     settingWednesday = alarm.wednesday;
@@ -634,6 +640,10 @@ void alarm_setting_update()
 
         case ALARM_SET_SOUND:
             alarm_update_sound_setting();
+            break;
+
+        case ALARM_SET_VOLUME:
+            alarm_update_volume_setting();
             break;
 
         case ALARM_SET_DAYS:
@@ -992,4 +1002,43 @@ bool alarm_is_ringing()
     }
 
     return false;
+}
+
+void alarm_start_volume_setting()
+{
+    screen_reset_volume_page();
+    audio_play_sound(settingSound);
+    audio_set_volume(settingVolume / 10.0f);
+    screen_show_volume_setting_page(settingVolume);
+}
+
+void alarm_update_volume_setting()
+{
+    if (button_just_pressed(BUTTON_PLUS))
+    {
+        if (settingVolume < 10)
+        {
+            settingVolume++;
+            audio_set_volume(settingVolume / 10.0f);
+            screen_update_volume_setting(settingVolume);
+        }
+    }
+
+    if (button_just_pressed(BUTTON_MINUS))
+    {
+        if (settingVolume > 0)
+        {
+            settingVolume--;
+            audio_set_volume(settingVolume / 10.0f);
+            screen_update_volume_setting(settingVolume);
+        }
+    }
+
+    if (button_just_pressed(BUTTON_VALIDATE))
+    {
+        audio_stop();
+        settingStep = ALARM_SET_DAYS;
+        alarm_start_days_setting();
+    }
+
 }

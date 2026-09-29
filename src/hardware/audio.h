@@ -20,4 +20,7 @@ void audio_update();
 // Check if audio is currently playing
 bool audio_is_playing();
 
+// Update the volume
+void audio_set_volume(float volume);
+
 #endif

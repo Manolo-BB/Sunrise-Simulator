@@ -35,6 +35,11 @@ void screen_update_rising_time_setting( uint8_t risingTime);
 void screen_show_sound_setting_page(uint8_t sound);
 void screen_update_sound_setting(uint8_t sound);
 
+// Alarm volume setting
+void screen_show_volume_setting_page(uint8_t volume);
+void screen_update_volume_setting(uint8_t volume);
+void screen_reset_volume_page();
+
 // Alarm days setting
 void screen_show_days_setting_page(bool monday, bool tuesday, bool wednesday, bool thursday, bool friday, bool saturday, bool sunday, bool once, uint8_t selectedDay);
 void screen_update_days_setting(bool monday, bool tuesday, bool wednesday, bool thursday, bool friday, bool saturday, bool sunday, bool once, uint8_t selectedDay);

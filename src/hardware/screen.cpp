@@ -58,6 +58,7 @@ static const uint16_t SETTING_DATE_H = 40;
 // Stat of alarm screen
 static bool alarmPageDisplayed = false;
 static bool soundPageDisplayed = false;
+static bool volumePageDisplayed = false;
 
 // ========================================
 // Internal drawing functions
@@ -848,6 +849,71 @@ void screen_update_sound_setting(uint8_t sound)
     display.hibernate();
 }
 
+//Volume settings
+void screen_show_volume_setting_page(uint8_t volume)
+{
+    if (!volumePageDisplayed)
+    {
+        display.setPartialWindow(  0, 0, display.width(), display.height());
+        display.firstPage();
+
+        do
+        {
+            display.fillScreen(GxEPD_WHITE);
+
+            display.setFont(&FreeMonoBold12pt7b);
+            display.setTextColor(GxEPD_BLACK);
+
+            display.setCursor(85, 25);
+            display.print("VOLUME");
+
+            display.setFont(&FreeMonoBold24pt7b);
+
+            display.setCursor(85, 100);
+            display.print(volume * 10);
+            display.print("%");
+
+        } while (display.nextPage());
+
+        volumePageDisplayed = true;
+        display.hibernate();
+
+        return;
+    }
+
+    screen_update_volume_setting(volume);
+}
+
+void screen_update_volume_setting(uint8_t volume)
+{
+    const int16_t VOLUME_WINDOW_X = 55;
+    const int16_t VOLUME_WINDOW_Y = 35;
+    const uint16_t VOLUME_WINDOW_W = 180;
+    const uint16_t VOLUME_WINDOW_H = 55;
+
+    display.setPartialWindow(
+        VOLUME_WINDOW_X,
+        VOLUME_WINDOW_Y,
+        VOLUME_WINDOW_W,
+        VOLUME_WINDOW_H
+    );
+
+    display.firstPage();
+
+    do
+    {
+        display.fillScreen(GxEPD_WHITE);
+
+        display.setFont(&FreeMonoBold24pt7b);
+        display.setTextColor(GxEPD_BLACK);
+
+        display.setCursor(85, 100);
+        display.print(volume * 10);
+        display.print("%");
+
+    } while (display.nextPage());
+}
+
 // Days settings
 void screen_show_days_setting_page(bool monday, bool tuesday, bool wednesday, bool thursday, bool friday,bool saturday,bool sunday,bool once, uint8_t selectedDay)
 {
@@ -982,4 +1048,9 @@ void screen_reset_alarm_page()
 void screen_reset_sound_page()
 {
     soundPageDisplayed = false; 
+}
+
+void screen_reset_volume_page()
+{
+    volumePageDisplayed = false;
 }
