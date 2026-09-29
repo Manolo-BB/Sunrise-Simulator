@@ -306,8 +306,9 @@ static void alarm_update_sound_setting()
         else
             settingSound++;
 
-        screen_update_sound_setting(settingSound);
         audio_play_sound(settingSound);
+        screen_update_sound_setting(settingSound);
+        
     }
 
     if (button_just_pressed(BUTTON_PLUS))
@@ -317,8 +318,9 @@ static void alarm_update_sound_setting()
         else
             settingSound--;
 
-        screen_update_sound_setting(settingSound);
         audio_play_sound(settingSound);
+        screen_update_sound_setting(settingSound);
+        
     }
 
     if (button_just_pressed(BUTTON_VALIDATE))
