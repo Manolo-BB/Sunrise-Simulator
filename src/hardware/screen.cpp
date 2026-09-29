@@ -849,7 +849,7 @@ void screen_update_sound_setting(uint8_t sound)
 }
 
 // Days settings
-void screen_show_days_setting_page(bool monday, bool tuesday, bool wednesday, bool thursday, bool friday,bool saturday,bool sunday, uint8_t selectedDay)
+void screen_show_days_setting_page(bool monday, bool tuesday, bool wednesday, bool thursday, bool friday,bool saturday,bool sunday,bool once, uint8_t selectedDay)
 {
     display.setPartialWindow(  0, 0, display.width(), display.height());
     display.firstPage();
@@ -900,15 +900,20 @@ void screen_show_days_setting_page(bool monday, bool tuesday, bool wednesday, bo
         display.print("DIM ");
         display.print(sunday ? "X" : "-");
 
+        display.setCursor(135, 115);
+        display.print(selectedDay == 7 ? "> " : "  ");
+        display.print("ONCE ");
+        display.print(once ? "X" : "-");
+
     }
     while (display.nextPage());
 
     display.hibernate();
 }
 
-void screen_update_days_setting(bool monday, bool tuesday, bool wednesday, bool thursday, bool friday,bool saturday,bool sunday, uint8_t selectedDay)
+void screen_update_days_setting(bool monday, bool tuesday, bool wednesday, bool thursday, bool friday,bool saturday,bool sunday,bool once, uint8_t selectedDay)
 {
-    screen_show_days_setting_page( monday, tuesday, wednesday, thursday, friday,saturday,sunday, selectedDay);
+    screen_show_days_setting_page( monday, tuesday, wednesday, thursday, friday,saturday,sunday,once, selectedDay);
 }
 
 //Enabled settings

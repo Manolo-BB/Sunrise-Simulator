@@ -20,17 +20,18 @@ struct Alarm
     bool friday;
     bool saturday;
     bool sunday;
+    bool once;
     bool enabled;
 };
 
 //First alarm configuration
 static Alarm alarms[NUMBER_OF_ALARMS] =
 {
-    {9,  0, 30, 1, true, true,  true,  true,  true,  false, false, false},
-    {10,  0, 30, 2, true, true,  true,  true,  true,  false, false, false},
-    {14,  0, 5, 3, true, true,  true,  true,  true,  false, false, false},
-    {9, 8, 30, 4, true, true,  true,  true,  true,  false, false, true},
-    {18,  55, 30, 5, true, true,  true,  true,  true,  false, false, false},
+    {9,  0, 30, 1, true, true,  true,  true,  true,  false, false, false, false},
+    {10,  0, 30, 2, true, true,  true,  true,  true,  false, false, false, false},
+    {14,  0, 5, 3, true, true,  true,  true,  true,  false, false, false, false},
+    {17, 9, 30, 4, true, true,  true,  true,  true,  false, false, false, false},
+    {18,  55, 30, 5, true, true,  true,  true,  true,  false, false, false, false},
 };
 
 // Alarm selection state
@@ -52,6 +53,7 @@ static bool settingThursday = false;
 static bool settingFriday = false;
 static bool settingSaturday = false;
 static bool settingSunday = false;
+static bool settingOnce = false;
 static bool settingEnabled = false;
 
 // Blink management
@@ -345,7 +347,7 @@ static void alarm_start_days_setting()
     validatePressStartTime = 0;
     validateLongHandled = false;
 
-    screen_show_days_setting_page( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday, selectedDay);
+    screen_show_days_setting_page( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday, settingOnce, selectedDay);
 }
 
 
@@ -355,20 +357,20 @@ static void alarm_update_days_setting()
     {
         selectedDay++;
 
-        if (selectedDay >= 7)
+        if (selectedDay > 7)
             selectedDay = 0;
 
-        screen_update_days_setting( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday, selectedDay);
+        screen_update_days_setting( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday,settingOnce, selectedDay);
     }
 
     if (button_just_pressed(BUTTON_MINUS))
     {
         if (selectedDay == 0)
-            selectedDay = 6;
+            selectedDay = 7;
         else
             selectedDay--;
 
-        screen_update_days_setting( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday, selectedDay);
+        screen_update_days_setting( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday,settingOnce, selectedDay);
     }
 
     // Detect the beginning of a VALIDATE press
@@ -397,13 +399,39 @@ static void alarm_update_days_setting()
 
         if (!validateLongHandled && pressDuration < VALIDATE_LONG_PRESS_TIME)
         {
-            bool* selectedState = alarm_get_selected_day_state();
-
-            if (selectedState != nullptr)
+            // ONCE selected
+            if (selectedDay == 7)
             {
-                *selectedState = !(*selectedState);
+                settingOnce = !settingOnce;
+
+                // ONCE is exclusive: disable all days
+                if (settingOnce)
+                {
+                    settingMonday = false;
+                    settingTuesday = false;
+                    settingWednesday = false;
+                    settingThursday = false;
+                    settingFriday = false;
+                    settingSaturday = false;
+                    settingSunday = false;
+                }
             }
-            screen_update_days_setting( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday, selectedDay);
+            else
+            {
+                bool* selectedState = alarm_get_selected_day_state();
+
+                if (selectedState != nullptr)
+                {
+                    *selectedState = !(*selectedState);
+                    // If a weekday is enabled, disable ONCE
+                    if (*selectedState)
+                    {
+                        settingOnce = false;
+                    }
+                }
+            }
+            screen_update_days_setting( settingMonday, settingTuesday, settingWednesday, settingThursday, settingFriday, settingSaturday,settingSunday, settingOnce, selectedDay);
+
         }
         validatePressStartTime = 0;
         validateLongHandled = false;
@@ -421,6 +449,7 @@ static bool* alarm_get_selected_day_state()
         case 4: return &settingFriday;
         case 5: return &settingSaturday;
         case 6: return &settingSunday;
+        case 7: return &settingOnce;
     }
 
     return nullptr;
@@ -461,6 +490,17 @@ static void alarm_save_settings()
 {
     Alarm &alarm = alarms[selectedAlarm];
 
+    if (settingOnce)
+    {
+        settingMonday = false;
+        settingTuesday = false;
+        settingWednesday = false;
+        settingThursday = false;
+        settingFriday = false;
+        settingSaturday = false;
+        settingSunday = false;
+    }
+
     alarm.hour = settingHour;
     alarm.minute = settingMinute;
     alarm.risingTime = settingRisingTime;
@@ -472,6 +512,7 @@ static void alarm_save_settings()
     alarm.friday = settingFriday;
     alarm.saturday = settingSaturday;
     alarm.sunday = settingSunday;
+    alarm.once = settingOnce;
     alarm.enabled = settingEnabled;
 }
 
@@ -561,6 +602,7 @@ void alarm_start_alarm_setting()
     settingFriday = alarm.friday;
     settingSaturday = alarm.saturday;
     settingSunday = alarm.sunday;
+    settingOnce = alarm.once;
     settingEnabled = alarm.enabled;
     
     settingStep = ALARM_SET_HOUR;
@@ -644,6 +686,9 @@ bool alarm_is_scheduled_today(uint8_t alarmIndex)
 
     if (!alarms[alarmIndex].enabled)
         return false;
+
+    if (alarms[alarmIndex].once)
+        return true;
 
     uint8_t day = rtc_get_weekday();
 
@@ -876,6 +921,12 @@ static void alarm_validate(uint8_t alarmIndex)
 
     alarmHandledToday[alarmIndex] = true;
     alarmRinging[alarmIndex] = false;
+
+    if (alarms[alarmIndex].once)
+    {
+        alarms[alarmIndex].enabled = false;
+        screen_show_home_complete(rtc_get_hour(), rtc_get_minute(), alarm_is_enabled(0), alarm_is_enabled(1), alarm_is_enabled(2), alarm_is_enabled(3), alarm_is_enabled(4));
+    }
 
     audio_stop();
     lighting_off();
