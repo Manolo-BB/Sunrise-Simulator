@@ -22,8 +22,8 @@ SDA(MOSI)=23
 //Button pins
 #define SWITCH_LIGHT_PIN    16
 #define BUTTON_PLUS_PIN     15
-#define BUTTON_MINUS_PIN    32
-#define BUTTON_VALIDATE_PIN 4
+#define BUTTON_MINUS_PIN    4
+#define BUTTON_VALIDATE_PIN 32
 #define BUTTON_PARAM_PIN    33
 
 //RTC pins
@@ -32,8 +32,8 @@ SDA(MOSI)=23
 
 // Audio amplifier (MAX98357A)
 #define AMP_EN              25
-#define LRCLK               26
-#define BCLK                12  
+#define LRCLK               12
+#define BCLK                26  
 #define DIN                 1 // Do not use Serial in other functions when GPIO1 is used as I2S DIN
 
 //SD pins, SCK and MOSI are shared with the display

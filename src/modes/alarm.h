@@ -63,4 +63,6 @@ uint8_t alarm_get_setting_sound();
 void alarm_sunrise_update();
 bool alarm_sunrise_is_active();
 
+bool alarm_is_ringing();
+
 #endif

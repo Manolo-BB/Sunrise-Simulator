@@ -5,6 +5,7 @@
 #include "../hardware/lighting.h"
 #include "../hardware/button.h"
 #include "modes/menu_mode.h"
+#include "alarm.h" 
 
 //Configuration
 #define VALIDATION_TIME 1000
@@ -51,8 +52,18 @@ static bool validateButtonWasPressed = false;
 //=============================================
 
 // Synchronize the light output with the physical light switch state
-static void switch_management()
-{
+void switch_management()
+{// Do not let the physical switch override an active alarm sunrise or ringing alarm
+    if (alarm_sunrise_is_active() || alarm_is_ringing())
+    {
+        return;
+    }
+    // Do not let the physical switch override an active alarm sunrise or ringing alarm
+    if (alarm_sunrise_is_active() || alarm_is_ringing())
+    {
+        return;
+    }
+
     if (switch_light_state())
     {
         if (!lighting_is_on())
@@ -197,7 +208,6 @@ void light_mode_init()
 // Update the LED's colour and brightness
 void light_mode_update()
 {
-    switch_management();
     setting_mode_update();
 }
 

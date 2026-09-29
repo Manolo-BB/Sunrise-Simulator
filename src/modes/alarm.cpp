@@ -23,13 +23,14 @@ struct Alarm
     bool enabled;
 };
 
+//First alarm configuration
 static Alarm alarms[NUMBER_OF_ALARMS] =
 {
     {9,  0, 30, 1, true, true,  true,  true,  true,  false, false, false},
     {10,  0, 30, 2, true, true,  true,  true,  true,  false, false, false},
     {14,  0, 5, 3, true, true,  true,  true,  true,  false, false, false},
-    {19,  00, 20, 4, true, true,  true,  true,  true,  false, false, true},
-    {18,  55, 30, 5, true, true,  true,  true,  true,  false, false, true},
+    {9, 8, 30, 4, true, true,  true,  true,  true,  false, false, true},
+    {18,  55, 30, 5, true, true,  true,  true,  true,  false, false, false},
 };
 
 // Alarm selection state
@@ -716,8 +717,15 @@ void alarm_sunrise_update()
     sunriseActive = active;
 
     // Apply sunrise brightness
-    if (active)
+    if (sunriseActive)
     {
+        if (!lighting_is_on())
+        {
+            currentSunriseBrightness = SUNRISE_START_BRIGHTNESS;
+            set_brightness(currentSunriseBrightness);
+            lighting_on(CRGB::Yellow);
+        }
+
         if (highestBrightness != currentSunriseBrightness)
         {
             currentSunriseBrightness = highestBrightness;
@@ -726,16 +734,7 @@ void alarm_sunrise_update()
 
             Serial.print("Sunrise brightness: ");
             Serial.println(currentSunriseBrightness);
-        }
-
-        if (!lighting_is_on())
-        {
-            lighting_on(CRGB::Yellow);
-        }
-        else
-        {
-            FastLED.show();
-        }
+        }        
     }
 
     // Check for alarms that have reached their wake-up time
@@ -748,12 +747,10 @@ void alarm_sunrise_update()
     }
 
     // Turn the light off when no sunrise remains
-    if (!active)
+    if (!sunriseActive)
     {
-        if (lighting_is_on() && !audio_is_playing())
-        {
-            lighting_off();
-        }
+        currentSunriseBrightness = 0;
+        return;
     }
 }
 
@@ -780,7 +777,7 @@ static uint8_t alarm_get_sunrise_brightness(uint8_t alarmIndex)
         return SUNRISE_MAX_BRIGHTNESS;
     }
 
-    // Calculate the brightness increase per minute.
+    // Calculate the brightness increase per 30 secondes.
     uint16_t brightnessStep = (SUNRISE_MAX_BRIGHTNESS - SUNRISE_START_BRIGHTNESS + rampMinutes - 1)/ rampMinutes;
     uint16_t brightness = SUNRISE_START_BRIGHTNESS + elapsedMinutes * brightnessStep;
 
@@ -863,7 +860,6 @@ static void alarm_start_ringing(uint8_t alarmIndex)
     }
 
     alarmRinging[alarmIndex] = true;
-
     audio_play_sound(alarms[alarmIndex].sound);
 
     Serial.print("Alarm ");
@@ -880,6 +876,7 @@ static void alarm_validate(uint8_t alarmIndex)
     alarmRinging[alarmIndex] = false;
 
     audio_stop();
+    lighting_off();
 
     Serial.print("Alarm ");
     Serial.print(alarmIndex + 1);
@@ -927,4 +924,17 @@ static void alarm_update_validation()
     {
         alarm_validate(selectedAlarm);
     }
+}
+
+bool alarm_is_ringing()
+{
+    for (uint8_t i = 0; i < NUMBER_OF_ALARMS; i++)
+    {
+        if (alarmRinging[i])
+        {
+            return true;
+        }
+    }
+
+    return false;
 }

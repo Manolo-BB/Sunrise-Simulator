@@ -58,17 +58,20 @@ void loop()
     buttons_update();
     backlight_update();
     audio_update();
+    switch_management();
+
+    //We increment the software clock and update the internal variables
+
+    rtc_update();
+    clock_update();
     alarm_sunrise_update();
-    
+
     //We only adjust the colour and brightness of the light when the menu is not active (the ‘+’ and ‘-’ buttons are used for other functions within the menu)
-    if (!menu_is_active() && !alarm_sunrise_is_active())
+    if (!menu_is_active() && !alarm_sunrise_is_active() && !alarm_is_ringing())
     {
         light_mode_update();
     }
-    
-    //We increment the software clock and update the internal variables
-    rtc_update();
-    clock_update();
+
     menu_update();
 
     //We collect the information before it is displayed

@@ -1797,6 +1797,296 @@
 				)
 			)
 		)
+		(symbol "LED:WS2813"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 5.08 5.715 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right bottom)
+				)
+			)
+			(property "Value" "WS2813"
+				(at 1.27 -5.715 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "LED_SMD:LED_WS2812_PLCC6_5.0x5.0mm_P1.6mm"
+				(at 1.27 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.normandled.com/upload/201605/WS2813%20LED%20Datasheet.pdf"
+				(at 2.54 -9.525 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+					(hide yes)
+				)
+			)
+			(property "Description" "RGB LED with integrated controller"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "RGB LED addressable"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "LED*WS2812*PLCC*5.0x5.0mm*P1.6mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "WS2813_0_0"
+				(text "RGB"
+					(at 2.286 -4.191 0)
+					(effects
+						(font
+							(size 0.762 0.762)
+						)
+					)
+				)
+			)
+			(symbol "WS2813_0_1"
+				(polyline
+					(pts
+						(xy 1.27 -3.556) (xy 1.778 -3.556)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.54) (xy 1.778 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.699 -3.556) (xy 2.667 -3.556)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 -2.54) (xy 1.27 -3.556) (xy 1.27 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 -1.524) (xy 1.27 -2.54) (xy 1.27 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.683 -1.016) (xy 3.683 -3.556) (xy 3.683 -4.064)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.699 -1.524) (xy 2.667 -1.524) (xy 3.683 -3.556) (xy 4.699 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 5.08 5.08)
+					(end -5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "WS2813_1_1"
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "DOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "BIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "Switch:SW_DPDT_x2"
 			(pin_names
 				(offset 0) hide)
@@ -3640,6 +3930,16 @@
 	)
 	(wire
 		(pts
+			(xy 208.28 22.86) (xy 209.55 22.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1da77537-c0f3-46b4-909d-e16e68403e40")
+	)
+	(wire
+		(pts
 			(xy 124.46 68.58) (xy 148.59 68.58)
 		)
 		(stroke
@@ -3800,6 +4100,16 @@
 	)
 	(wire
 		(pts
+			(xy 209.55 22.86) (xy 209.55 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba0999f1-910f-442c-b036-c8de1c124997")
+	)
+	(wire
+		(pts
 			(xy 63.5 52.07) (xy 66.04 52.07)
 		)
 		(stroke
@@ -3937,6 +4247,18 @@
 		(uuid 93cedfdb-29ae-4682-ad88-bd0e33c6a532)
 	)
 	(rectangle
+		(start 187.96 19.05)
+		(end 228.6 50.165)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid a93adc0e-f7ed-495a-8e6b-76d0fd246ae3)
+	)
+	(rectangle
 		(start 230.505 19.05)
 		(end 277.495 59.69)
 		(stroke
@@ -3971,6 +4293,16 @@
 			(type none)
 		)
 		(uuid fdd1a8fb-5402-4dce-8257-7f7008fc6414)
+	)
+	(text "Led strip\n"
+		(exclude_from_sim no)
+		(at 193.294 17.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "10def803-a5a0-4d12-99dd-ecc264807ac4")
 	)
 	(text "Alimentation"
 		(exclude_from_sim no)
@@ -4052,9 +4384,9 @@
 		)
 		(uuid "c296f7ef-12da-425b-92ef-05bd0c62c0be")
 	)
-	(global_label "BCLK"
+	(global_label "BUTTON_VALIDATE_PIN"
 		(shape input)
-		(at 184.15 73.66 0)
+		(at 184.15 88.9 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4062,9 +4394,9 @@
 			)
 			(justify left)
 		)
-		(uuid "11e17811-c355-47f5-8eb2-47fa34b9ef0c")
+		(uuid "09985889-7234-45fe-8829-75c6ef87ab53")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 191.9733 73.66 0)
+			(at 207.7577 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4206,7 +4538,7 @@
 			)
 		)
 	)
-	(global_label "BUTTON_VALIDATE_PIN"
+	(global_label "BUTTON_MINUS_PIN"
 		(shape input)
 		(at 148.59 76.2 180)
 		(fields_autoplaced yes)
@@ -4216,9 +4548,9 @@
 			)
 			(justify right)
 		)
-		(uuid "38258a0b-4898-4c68-9ba0-0156035fbcbc")
+		(uuid "3005b7a2-44f8-4a1e-8cc6-029123b5d4b5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 124.9823 76.2 0)
+			(at 127.3409 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4294,24 +4626,24 @@
 			)
 		)
 	)
-	(global_label "LRCLK"
+	(global_label "LIGHT_PIN"
 		(shape input)
-		(at 184.15 81.28 0)
+		(at 201.93 33.02 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
-		(uuid "44c51996-adea-49cb-a420-e6b9231ae34d")
+		(uuid "469fbd15-b177-41e6-89d6-43eef2349533")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.0014 81.28 0)
+			(at 189.5709 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -4404,7 +4736,7 @@
 			)
 		)
 	)
-	(global_label "SCL"
+	(global_label "CLK"
 		(shape input)
 		(at 162.56 138.43 180)
 		(fields_autoplaced yes)
@@ -4416,7 +4748,7 @@
 		)
 		(uuid "5cf80ddd-d906-4186-aea3-5579c484f244")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 156.0672 138.43 0)
+			(at 156.0067 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4558,6 +4890,28 @@
 			)
 		)
 	)
+	(global_label "VCC_5V"
+		(shape input)
+		(at 64.77 49.53 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "76b17fff-c3de-4214-b888-5c175dcc7a00")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 64.77 39.6505 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "+5V"
 		(shape input)
 		(at 262.89 21.59 0)
@@ -4580,7 +4934,7 @@
 			)
 		)
 	)
-	(global_label "SDA"
+	(global_label "MOSI"
 		(shape input)
 		(at 120.65 142.24 180)
 		(fields_autoplaced yes)
@@ -4592,12 +4946,34 @@
 		)
 		(uuid "7b30ee8e-dc39-48c7-95b4-51e6b21d68b5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 114.0967 142.24 0)
+			(at 113.0686 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "BCLK"
+		(shape input)
+		(at 184.15 81.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7d167007-6cf0-4b47-a781-5c51ab79a8ec")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.9733 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -4734,7 +5110,7 @@
 			)
 		)
 	)
-	(global_label "SDA"
+	(global_label "MOSI"
 		(shape input)
 		(at 148.59 101.6 180)
 		(fields_autoplaced yes)
@@ -4746,7 +5122,7 @@
 		)
 		(uuid "a2afd1d7-78d5-4ff4-85bc-ac9b204f6c01")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.0367 101.6 0)
+			(at 141.0086 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4932,9 +5308,9 @@
 			)
 		)
 	)
-	(global_label "BUTTON_MINUS_PIN"
+	(global_label "LRCLK"
 		(shape input)
-		(at 184.15 88.9 0)
+		(at 184.15 73.66 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4942,9 +5318,9 @@
 			)
 			(justify left)
 		)
-		(uuid "bcd63ba8-4def-4fdd-b4f4-2f0d93fa8605")
+		(uuid "c2132c9a-4329-44cc-b08d-d3af60544237")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.3991 88.9 0)
+			(at 193.0014 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4954,7 +5330,29 @@
 			)
 		)
 	)
-	(global_label "SCL"
+	(global_label "VCC_5V"
+		(shape input)
+		(at 208.28 22.86 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c45eb5cf-2ef3-483a-a4c5-00fdae6be63f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 198.4005 22.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CLK"
 		(shape input)
 		(at 120.65 139.7 180)
 		(fields_autoplaced yes)
@@ -4966,7 +5364,7 @@
 		)
 		(uuid "ce43ce91-95a4-4c94-9938-418fe2a9f368")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 114.1572 139.7 0)
+			(at 114.0967 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5108,7 +5506,7 @@
 			)
 		)
 	)
-	(global_label "SCL"
+	(global_label "CLK"
 		(shape input)
 		(at 148.59 86.36 180)
 		(fields_autoplaced yes)
@@ -5120,7 +5518,7 @@
 		)
 		(uuid "dfa7564a-c3c9-4130-bd99-59a01ce0a8e0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.0972 86.36 0)
+			(at 142.0367 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5174,7 +5572,7 @@
 			)
 		)
 	)
-	(global_label "SDA"
+	(global_label "MOSI"
 		(shape input)
 		(at 162.56 134.62 180)
 		(fields_autoplaced yes)
@@ -5186,7 +5584,7 @@
 		)
 		(uuid "f2da5c95-df44-4001-b721-f465b5fc5d22")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 156.0067 134.62 0)
+			(at 154.9786 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5625,6 +6023,88 @@
 			(project ""
 				(path "/f282bd58-4a91-44cd-8c18-cc7b1213a7f2"
 					(reference "MCP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "LED:WS2813")
+		(at 209.55 33.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "155b0f46-dde4-4293-81be-32d23c91787c")
+		(property "Reference" "D3"
+			(at 219.71 26.7014 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WS2813"
+			(at 219.71 29.2414 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_WS2812_PLCC6_5.0x5.0mm_P1.6mm"
+			(at 210.82 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.normandled.com/upload/201605/WS2813%20LED%20Datasheet.pdf"
+			(at 212.09 42.545 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+				(hide yes)
+			)
+		)
+		(property "Description" "RGB LED with integrated controller"
+			(at 209.55 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "6b01e246-d833-47ca-b250-67a947515b10")
+		)
+		(pin "1"
+			(uuid "38ea755b-f70b-4f3f-a893-3896d9910ad5")
+		)
+		(pin "3"
+			(uuid "47c4e137-7c50-49ca-8bff-7802eb6989ca")
+		)
+		(pin "4"
+			(uuid "acdbb73f-06cb-4bf7-909c-d08116e4fa71")
+		)
+		(pin "5"
+			(uuid "50384518-124f-4a33-a905-3dffbe23198f")
+		)
+		(pin "6"
+			(uuid "2750c5ca-7199-413b-8abb-fda6b86aecff")
+		)
+		(instances
+			(project ""
+				(path "/f282bd58-4a91-44cd-8c18-cc7b1213a7f2"
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -6681,6 +7161,72 @@
 			(project "Sunrise_simulator"
 				(path "/f282bd58-4a91-44cd-8c18-cc7b1213a7f2"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 209.55 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7905193e-478c-4029-bf0a-f641ac34def4")
+		(property "Reference" "#PWR18"
+			(at 209.55 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 209.55 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 209.55 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 209.55 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 209.55 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "51ceba67-62cb-4dfc-acd6-ca67625e9aaa")
+		)
+		(instances
+			(project "Sunrise_simulator"
+				(path "/f282bd58-4a91-44cd-8c18-cc7b1213a7f2"
+					(reference "#PWR18")
 					(unit 1)
 				)
 			)

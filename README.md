@@ -53,3 +53,11 @@ The idea is to reuse personal items rather than buying new ones; that is why som
 |                                | 18650 Battery                                      |         €12.90 |
 |                                | Battery Adapter                                        |          €1.02 |
 |                                | **Total**                                              |      **€62.42** |
+
+### Software
+
+
+
+## Advertissment
+
+Be carefull that VCC_5V of the led strip is not the same that +5V link to the VIN to avoid return alimentation and current sniffing from the led strip.
