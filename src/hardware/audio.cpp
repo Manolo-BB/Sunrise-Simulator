@@ -33,7 +33,8 @@ void audio_init()
     output->SetPinout(BCLK, LRCLK, DIN);
 
     // Set initial audio gain
-    audio_set_volume(0.5);
+    audio_set_volume(0.5f);
+    Serial.println("Audio system initialized.");
 }
 
 // Start playing a sound

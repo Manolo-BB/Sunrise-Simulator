@@ -29,8 +29,8 @@ struct Alarm
 static Alarm alarms[NUMBER_OF_ALARMS] =
 {
     {9,  0, 30, 1, 5, true, true,  true,  true,  true,  false, false, false, false},
-    {10,  0, 30, 2, 5, true, true,  true,  true,  true,  false, false, false, false},
-    {14,  0, 5, 3, 5, true, true,  true,  true,  true,  false, false, false, false},
+    {6,  57, 20, 4, 7, true, true,  true,  true,  true,  false, false, false, false},
+    {18 ,  37, 25, 3, 5, true, true,  true,  true,  true,  false, false, false, true},
     {17, 9, 30, 4, 5, true, true,  true,  true,  true,  false, false, false, false},
     {18,  55, 30, 5, 5, true, true,  true,  true,  true,  false, false, false, false},
 };
@@ -518,6 +518,9 @@ static void alarm_save_settings()
     alarm.sunday = settingSunday;
     alarm.once = settingOnce;
     alarm.enabled = settingEnabled;
+
+    alarmHandledToday[selectedAlarm] = false;
+    alarmRinging[selectedAlarm] = false;
 }
 
 // Initialization

@@ -258,6 +258,10 @@ static void draw_active_alarms( bool alarm1,bool alarm2, bool alarm3, bool alarm
 // ===================================
 void screen_init()
 {
+    pinMode(21, OUTPUT);
+    pinMode(5, OUTPUT);
+    pinMode(19, OUTPUT);
+
     display.init(115200, true, 50, false);
     display.setRotation(3);
     display.setPartialWindow(  0, 0, display.width(), display.height());;
@@ -869,7 +873,7 @@ void screen_show_volume_setting_page(uint8_t volume)
 
             display.setFont(&FreeMonoBold24pt7b);
 
-            display.setCursor(85, 100);
+            display.setCursor(85, 90);
             display.print(volume * 10);
             display.print("%");
 
@@ -907,7 +911,7 @@ void screen_update_volume_setting(uint8_t volume)
         display.setFont(&FreeMonoBold24pt7b);
         display.setTextColor(GxEPD_BLACK);
 
-        display.setCursor(85, 100);
+        display.setCursor(85, 90);
         display.print(volume * 10);
         display.print("%");
 

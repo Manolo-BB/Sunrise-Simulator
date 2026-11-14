@@ -53,11 +53,7 @@ static bool validateButtonWasPressed = false;
 
 // Synchronize the light output with the physical light switch state
 void switch_management()
-{// Do not let the physical switch override an active alarm sunrise or ringing alarm
-    if (alarm_sunrise_is_active() || alarm_is_ringing())
-    {
-        return;
-    }
+{
     // Do not let the physical switch override an active alarm sunrise or ringing alarm
     if (alarm_sunrise_is_active() || alarm_is_ringing())
     {
