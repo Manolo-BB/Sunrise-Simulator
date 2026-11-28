@@ -14,7 +14,7 @@ See the [LICENSE](./LICENSE) file for details.
 
 ### General
 - Run on main power and a backup battery
-- Permanent time display + backlight when a button is pressed (The time is updated every minute via the RTC module. The local time is updated via Wi-Fi every 24 hours at 3:30am to take account of time changes)
+- Permanent time display + backlight when a button is pressed (The time is updated every minute via the RTC module. The local time is updated manually)
 
 ### Alarm clock
 - Set the alarm time
@@ -30,7 +30,7 @@ See the [LICENSE](./LICENSE) file for details.
 - Selecting the brightness level
 
 ## Material
-The idea is to reuse personal items rather than buying new ones; that is why some components may not be optimised. The whole project is designed to work with a 12V LED strip.
+The idea is to reuse personal items rather than buying new ones; that is why some components may not be optimised. The whole project is designed to work with a 5V LED strip. A 12V one can also be used by soldering the +VCC of your led strip at the input of the DC/DC converter. 
 
 ### Hardware
 
@@ -51,13 +51,19 @@ The idea is to reuse personal items rather than buying new ones; that is why som
 | **RTC**                        | DS3231 Real-Time Clock Module                          |          €6.79 |
 | **Power Path Controller**      | MCP73871                                               |          €4.90 |
 |                                | 18650 Battery                                      |         €12.90 |
-|                                | Battery Adapter                                        |          €1.02 |
-|                                | **Total**                                              |      **€62.42** |
+|                                | Battery Adapter                                        |          €1.02|
+| **Packaging**      | Metal box                                               |          Second-hand |
+|                                | Diffuser                                      |       Second-hand |
+|| **Total**                                              |      **€62.42** |
 
 ### Software
 
+All configuration files are in the [src](./src) folder. 
 
+All 3D files designed for this project are in the [3D](./3D) folder and are designed specifically for the packaging but can be reused.
 
 ## Advertissment
 
 Be carefull that VCC_5V of the led strip is not the same that +5V link to the VIN to avoid return alimentation and current sniffing from the led strip.
+
+At the moment, the project does not run on a battery, as it requires a buck-boost converter to maintain a fixed voltage of 5 V whilst running on battery power. This is not a priority at the moment, but if you wish, you can simply add one to the output of your power circuit controller.
