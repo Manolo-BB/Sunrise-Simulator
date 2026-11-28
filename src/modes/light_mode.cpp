@@ -14,13 +14,13 @@
 //Available colors
 CRGB colors[NUMBER_OF_COLORS] =
 {
-    CRGB::Red,
+    CRGB::Red2, //keep
     CRGB::Green,
-    CRGB::Blue,
-    CRGB::Orange,
-    CRGB::Purple,
-    CRGB::Cyan,
-    CRGB::White  
+    CRGB::Olive, //keep
+    CRGB::OrangeRed, //keep
+    CRGB::Blue3,
+    CRGB::MediumVioletRed, //keep
+    CRGB::Tomato  //keep
 };
 
 const char* colorNames[NUMBER_OF_COLORS] =
