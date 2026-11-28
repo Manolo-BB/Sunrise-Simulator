@@ -28,11 +28,11 @@ struct Alarm
 //First alarm configuration
 static Alarm alarms[NUMBER_OF_ALARMS] =
 {
-    {9,  0, 30, 1, 5, true, true,  true,  true,  true,  false, false, false, false},
-    {6,  57, 20, 4, 7, true, true,  true,  true,  true,  false, false, false, false},
-    {18 ,  37, 25, 3, 5, true, true,  true,  true,  true,  false, false, false, true},
+    {6,  0, 20, 4, 9, true, true,  true,  true,  true,  false, false, false, true},
+    {7,  0, 20, 4, 9, false, false,  false,  false,  false,  false, false, true, false},
+    {18 ,  37, 25, 3, 5, true, true,  true,  true,  true,  false, false, false, false},
     {17, 9, 30, 4, 5, true, true,  true,  true,  true,  false, false, false, false},
-    {18,  55, 30, 5, 5, true, true,  true,  true,  true,  false, false, false, false},
+    {20,  30, 30, 5, 9, false, false,  false,  false,  false,  false, false, true, false},
 };
 
 // Alarm selection state
@@ -77,7 +77,7 @@ static bool sunriseActive = false;
 static bool alarmHandledToday[NUMBER_OF_ALARMS] = {false};
 // Indicates whether an alarm is currently ringing
 static bool alarmRinging[NUMBER_OF_ALARMS] = {false};
-static uint8_t lastAlarmDay = 255;
+static uint32_t lastAlarmDateKey = 0;
 
 static void alarm_start_hour_setting();
 static void alarm_update_hour_setting();
@@ -519,7 +519,10 @@ static void alarm_save_settings()
     alarm.once = settingOnce;
     alarm.enabled = settingEnabled;
 
-    alarmHandledToday[selectedAlarm] = false;
+     uint16_t currentTime = rtc_get_hour() * 60 + rtc_get_minute();
+    uint16_t alarmTime = alarm.hour * 60 + alarm.minute;
+
+    alarmHandledToday[selectedAlarm] = (currentTime >= alarmTime);
     alarmRinging[selectedAlarm] = false;
 }
 
@@ -735,6 +738,10 @@ int8_t alarm_get_next_today()
         if (!alarm_is_scheduled_today(i))
             continue;
 
+        if (alarmHandledToday[i])
+            continue;
+
+
         uint16_t alarmTime =
             alarms[i].hour * 60 +
             alarms[i].minute;
@@ -785,7 +792,7 @@ void alarm_sunrise_update()
         {
             currentSunriseBrightness = SUNRISE_START_BRIGHTNESS;
             set_brightness(currentSunriseBrightness);
-            lighting_on(CRGB::Yellow);
+            lighting_on(CRGB::OrangeRed);
         }
 
         if (highestBrightness != currentSunriseBrightness)
@@ -857,14 +864,15 @@ bool alarm_sunrise_is_active()
 
 static void alarm_check_new_day()
 {
-    uint8_t currentDay = rtc_get_day();
+    uint32_t currentDateKey =
+        rtc_get_year() * 10000UL +
+        rtc_get_month() * 100UL +
+        rtc_get_day();
 
-    if (currentDay == lastAlarmDay)
-    {
+    if (currentDateKey == lastAlarmDateKey)
         return;
-    }
 
-    lastAlarmDay = currentDay;
+    lastAlarmDateKey = currentDateKey;
 
     for (uint8_t i = 0; i < NUMBER_OF_ALARMS; i++)
     {
